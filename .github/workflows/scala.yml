@@ -25,4 +25,13 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           file: target/scala-3.3.1/coverage-report/cobertura.xml
           format: cobertura
-          base-path: src/main/scala
+          base-path: src/main/scala      - name: Show uncovered statements
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          r = ET.parse('target/scala-3.3.1/scoverage-report/scoverage.xml')
+          for s in r.iter('statement'):
+              if s.get('invocation-count') == '0' and s.get('ignored') != 'true':
+                  print(s.get('source').split('scala/')[-1], s.get('line'), s.get('method'), (s.text or '').strip()[:100])
+          PY
