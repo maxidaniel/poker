@@ -4,10 +4,9 @@ case class Table(players: List[Player], deck: Deck, board: List[Card], pot: Int)
   def newRound: Table = newRound(RandomShuffle)
 
   def newRound(strategy: ShuffleStrategy): Table = {
-    val shuffled = Deck().shuffle(strategy)
-    val seats = players.indices.toList
-    val dealt = seats.map(i => players(i).copy(hand = shuffled.cards.slice(i * 2, i * 2 + 2)))
-    Table(dealt, Deck(shuffled.cards.drop(players.size * 2)), Nil, pot)
+    val (handCards, rest) = Deck().shuffle(strategy).deal(players.size * 2)
+    val dealt = players.zip(handCards.grouped(2)).map { case (player, hand) => player.copy(hand = hand) }
+    Table(dealt, rest, Nil, pot)
   }
 
   def flop: Table = Flop.deal(this)
@@ -15,20 +14,20 @@ case class Table(players: List[Player], deck: Deck, board: List[Card], pot: Int)
   def river: Table = River.deal(this)
 
   def bet(amount: Int): Table = {
-    val payments = players.map(p => amount.min(p.chips))
-    copy(players = players.map(p => p.bet(amount)), pot = pot + payments.sum)
+    val after = players.map(p => p.bet(amount))
+    val paid = players.map(_.chips).sum - after.map(_.chips).sum
+    copy(players = after, pot = pot + paid)
   }
 
   def reveal(n: Int): Table = {
-    val dealt = deck.deal(n)
-    copy(board = board ++ dealt._1, deck = dealt._2)
+    val (dealt, rest) = deck.deal(n)
+    copy(board = board ++ dealt, deck = rest)
   }
 
   override def toString: String = {
     val boardText = if (board.isEmpty) "-" else board.mkString(", ")
     val header = s"Pot: $pot | Board: $boardText"
-    val playerLines = players.map(p => p.toString)
-    playerLines.prepended(header).mkString("\n")
+    (header :: players.map(_.toString)).mkString("\n")
   }
 }
 
