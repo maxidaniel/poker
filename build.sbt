@@ -7,7 +7,7 @@ lazy val root = (project in file("."))
     scalaVersion := scala3Version,
     libraryDependencies += "org.scalatest" %% "scalatest" % "3.2.15" % Test,
     libraryDependencies += "org.scala-lang.modules" %% "scala-swing" % "3.0.0",
-    Test / fork := true,
+    Test / classLoaderLayeringStrategy := ClassLoaderLayeringStrategy.Flat,
     coverageMinimumStmtTotal := 100,
     coverageFailOnMinimum := true
   )
