@@ -5,7 +5,7 @@ case class Table(players: List[Player], deck: Deck, board: List[Card], pot: Int)
 
   def newRound(strategy: ShuffleStrategy): Table = {
     val (handCards, rest) = Deck().shuffle(strategy).deal(players.size * 2)
-    val dealt = players.zip(handCards.grouped(2).toList).map { case (player, hand) => player.copy(hand = hand) }
+    val dealt = players.zip(handCards.grouped(2).toList).map(pair => pair._1.copy(hand = pair._2))
     Table(dealt, rest, Nil, pot)
   }
 
@@ -15,7 +15,7 @@ case class Table(players: List[Player], deck: Deck, board: List[Card], pot: Int)
 
   def bet(amount: Int): Table = {
     val after = players.map(p => p.bet(amount))
-    val paid = players.map(_.chips).sum - after.map(_.chips).sum
+    val paid = players.map(p => p.chips).sum - after.map(p => p.chips).sum
     copy(players = after, pot = pot + paid)
   }
 
@@ -27,7 +27,7 @@ case class Table(players: List[Player], deck: Deck, board: List[Card], pot: Int)
   override def toString: String = {
     val boardText = if (board.isEmpty) "-" else board.mkString(", ")
     val header = s"Pot: $pot | Board: $boardText"
-    (header :: players.map(_.toString)).mkString("\n")
+    players.map(p => p.toString).prepended(header).mkString("\n")
   }
 }
 
