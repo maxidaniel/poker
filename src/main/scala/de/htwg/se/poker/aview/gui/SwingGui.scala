@@ -56,9 +56,8 @@ class SwingGui(controller: Controller) extends MainFrame with Observer {
     case _ => messageLabel.text = s"Ungültiger Betrag: ${amountField.text}"
   }
 
-  // Wird vom Controller nach jeder Aenderung aufgerufen.
-  // Swing darf nur im Swing-Thread (EDT) neu zeichnen, deshalb onEDT.
-  override def update(): Unit = Swing.onEDT(redraw())
+  // Wird vom Controller nach jeder Aenderung aufgerufen: Fenster neu zeichnen.
+  override def update(): Unit = redraw()
 
   def redraw(): Unit = {
     val table = controller.table
