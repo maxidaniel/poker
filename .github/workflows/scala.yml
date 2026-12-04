@@ -34,5 +34,5 @@ jobs:
           r = ET.parse('target/scala-3.3.1/scoverage-report/scoverage.xml')
           for s in r.iter('statement'):
               if s.get('invocation-count') == '0' and s.get('ignored') != 'true':
-                  print(s.get('source').split('scala/')[-1], s.get('line'), s.get('method'), (s.text or '').strip()[:100])
+                  src = open(s.get('source'), encoding='utf-8').read(); print(s.get('source').split('scala/')[-1], s.get('line'), s.get('method'), repr(src[int(s.get('start')):int(s.get('end'))][:120]))
           PY
