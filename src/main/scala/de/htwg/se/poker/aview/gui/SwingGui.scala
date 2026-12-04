@@ -76,8 +76,10 @@ class SwingGui(controller: Controller) extends MainFrame with Observer {
     contents ++= cardLabels(player.hand)
   }
 
-  def cardLabels(cards: List[Card]): List[Label] =
-    if (cards.isEmpty) List(new Label("-")) else cards.map(card => cardLabel(card))
+  def cardLabels(cards: List[Card]): List[Label] = {
+    val labels = cards.map(card => cardLabel(card))
+    if (labels.isEmpty) List(new Label("-")) else labels
+  }
 
   def cardLabel(card: Card): Label = new Label(card.short) {
     font = new java.awt.Font("SansSerif", java.awt.Font.BOLD, 28)
