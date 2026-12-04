@@ -25,7 +25,8 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           file: target/scala-3.3.1/coverage-report/cobertura.xml
           format: cobertura
-          base-path: src/main/scala      - name: Show uncovered statements
+          base-path: src/main/scala
+      - name: Show uncovered statements
         if: failure()
         run: |
           python3 - <<'PY'
