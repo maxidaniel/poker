@@ -2,6 +2,7 @@ package de.htwg.se.poker
 
 import scala.io.StdIn.readLine
 import de.htwg.se.poker.aview.Tui
+import de.htwg.se.poker.aview.gui.SwingGui
 import de.htwg.se.poker.controller.Controller
 import de.htwg.se.poker.model.Table
 
@@ -9,8 +10,10 @@ object Poker {
   def main(args: Array[String]): Unit = {
     val controller = new Controller(Table("Alex Max".split(" ").toList))
     val tui = new Tui(controller)
+    val gui = new SwingGui(controller)
     controller.notifyObservers()
     run(tui)
+    gui.dispose()
   }
 
   def run(tui: Tui): Unit = {
