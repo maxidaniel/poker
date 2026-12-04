@@ -29,6 +29,15 @@ class DeckSpec extends AnyWordSpec with Matchers {
         rest.cards should contain noElementsOf hand
       }
     }
+    "dealing more cards than it has" should {
+      val (hand, rest) = Deck(List(Card("Pik", 2))).deal(3)
+      "return only the cards it has" in {
+        hand shouldBe List(Card("Pik", 2))
+      }
+      "be empty afterwards" in {
+        rest.size shouldBe 0
+      }
+    }
     "shuffled" should {
       val shuffled = Deck().shuffle
       "still contain the same 52 cards" in {
