@@ -109,6 +109,9 @@ class SwingGuiSpec extends AnyWordSpec with Matchers {
         gui.cardLabel(Card("Pik", 14)).foreground shouldBe java.awt.Color.BLACK
         gui.cardLabel(Card("Kreuz", 14)).foreground shouldBe java.awt.Color.BLACK
       }
+      "make one label for every card" in {
+        gui.cardLabels(List(Card("Pik", 14), Card("Herz", 10))).map(_.text) shouldBe List("A♠", "10♥")
+      }
       "use the short name of the card" in {
         gui.cardLabel(Card("Pik", 14)).text shouldBe "A♠"
         gui.dispose()

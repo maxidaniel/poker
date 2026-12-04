@@ -14,9 +14,8 @@ case class Table(players: List[Player], deck: Deck, board: List[Card], pot: Int)
   def river: Table = River.deal(this)
 
   def bet(amount: Int): Table = {
-    val after = players.map(p => p.bet(amount))
-    val paid = players.map(p => p.chips).sum - after.map(p => p.chips).sum
-    copy(players = after, pot = pot + paid)
+    val payments = players.map(p => amount.min(p.chips))
+    copy(players = players.map(p => p.bet(amount)), pot = pot + payments.sum)
   }
 
   def reveal(n: Int): Table = {

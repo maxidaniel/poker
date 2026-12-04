@@ -32,6 +32,10 @@ class CardSpec extends AnyWordSpec with Matchers {
       "use its number as short name" in {
         Card("Herz", 10).short shouldBe "10♥"
       }
+      "show the suit symbols ♦ and ♣" in {
+        Card("Karo", 2).short shouldBe "2♦"
+        Card("Kreuz", 3).short shouldBe "3♣"
+      }
     }
     "a Herz or Karo card" should {
       "be red" in {
