@@ -18,7 +18,7 @@ jobs:
           cache: sbt
       - uses: sbt/setup-sbt@v1
       - name: Run tests with coverage
-        run: sbt clean coverage test coverageReport
+        run: xvfb-run -a sbt clean coverage test coverageReport
       - name: Upload coverage to Coveralls
         uses: coverallsapp/github-action@v2
         with:
