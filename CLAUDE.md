@@ -20,3 +20,6 @@
 ## Hinweise für Erklärungen
 - Max lernt mit dem Projekt: Änderungen kurz auf Deutsch erklären, Schritt für Schritt.
 - Immutable Datenstrukturen und `case class` bevorzugen (funktionaler Scala-Stil).
+
+## Commits
+- Commits laufen nur auf Max (maxidaniel) – keine `Co-Authored-By: Claude`- und keine `Claude-Session`-Zeilen in Commit-Nachrichten oder PR-Beschreibungen.
