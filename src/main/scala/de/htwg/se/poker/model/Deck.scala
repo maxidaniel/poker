@@ -3,8 +3,10 @@ package de.htwg.se.poker.model
 case class Deck(cards: List[Card]) {
   def size: Int = cards.size
 
-  def deal(n: Int): (List[Card], Deck) =
-    (cards.take(n), Deck(cards.drop(n)))
+  def deal(n: Int): (List[Card], Deck) = {
+    val (dealt, rest) = cards.splitAt(n)
+    (dealt, Deck(rest))
+  }
 
   def shuffle: Deck = shuffle(RandomShuffle)
 
