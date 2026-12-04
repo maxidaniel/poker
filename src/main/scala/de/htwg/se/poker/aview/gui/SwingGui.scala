@@ -66,7 +66,7 @@ class SwingGui(controller: Controller) extends MainFrame with Observer {
     boardPanel.contents.clear()
     boardPanel.contents ++= cardLabels(table.board)
     playersPanel.contents.clear()
-    playersPanel.contents ++= table.players.map(playerPanel)
+    playersPanel.contents ++= table.players.map(player => playerPanel(player))
     boardPanel.revalidate()
     playersPanel.revalidate()
     repaint()
@@ -78,7 +78,7 @@ class SwingGui(controller: Controller) extends MainFrame with Observer {
   }
 
   def cardLabels(cards: List[Card]): List[Label] =
-    if (cards.isEmpty) List(new Label("-")) else cards.map(cardLabel)
+    if (cards.isEmpty) List(new Label("-")) else cards.map(card => cardLabel(card))
 
   def cardLabel(card: Card): Label = new Label(card.short) {
     font = new java.awt.Font("SansSerif", java.awt.Font.BOLD, 28)

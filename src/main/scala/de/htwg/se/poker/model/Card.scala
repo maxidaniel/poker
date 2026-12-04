@@ -12,6 +12,6 @@ case class Card(suit: String, value: Int) {
 }
 
 object Card {
-  val valueNames: Map[Int, String] = Map(11 -> "B", 12 -> "D", 13 -> "K", 14 -> "A")
-  val suitSymbols: Map[String, String] = Map("Pik" -> "♠", "Herz" -> "♥", "Karo" -> "♦", "Kreuz" -> "♣")
+  val valueNames: Map[Int, String] = Map((11, "B"), (12, "D"), (13, "K"), (14, "A"))
+  val suitSymbols: Map[String, String] = Map(("Pik", "♠"), ("Herz", "♥"), ("Karo", "♦"), ("Kreuz", "♣"))
 }
