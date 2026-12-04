@@ -18,7 +18,7 @@ jobs:
           cache: sbt
       - uses: sbt/setup-sbt@v1
       - name: Run tests with coverage
-        run: sbt clean coverage test coverageReport
+        run: xvfb-run -a sbt clean coverage test coverageReport
       - name: Upload coverage to Coveralls
         uses: coverallsapp/github-action@v2
         with:
@@ -26,3 +26,13 @@ jobs:
           file: target/scala-3.3.1/coverage-report/cobertura.xml
           format: cobertura
           base-path: src/main/scala
+      - name: Show uncovered statements
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          r = ET.parse('target/scala-3.3.1/scoverage-report/scoverage.xml')
+          for s in r.iter('statement'):
+              if s.get('invocation-count') == '0' and s.get('ignored') != 'true':
+                  src = open(s.get('source'), encoding='utf-8').read(); print(s.get('source').split('scala/')[-1], s.get('line'), s.get('method'), repr(src[int(s.get('start')):int(s.get('end'))][:120]))
+          PY

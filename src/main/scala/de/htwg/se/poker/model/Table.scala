@@ -4,10 +4,11 @@ case class Table(players: List[Player], deck: Deck, board: List[Card], pot: Int)
   def newRound: Table = newRound(RandomShuffle)
 
   def newRound(strategy: ShuffleStrategy): Table = {
-    val shuffled = Deck().shuffle(strategy)
-    val seats = players.indices.toList
-    val dealt = seats.map(i => players(i).copy(hand = shuffled.cards.slice(i * 2, i * 2 + 2)))
-    Table(dealt, Deck(shuffled.cards.drop(players.size * 2)), Nil, pot)
+    val (handCards, rest) = Deck().shuffle(strategy).deal(players.size * 2)
+    val hands = handCards.grouped(2).toList
+    val pairs = players.zip(hands)
+    val dealt = pairs.map(pair => pair._1.copy(hand = pair._2))
+    Table(dealt, rest, Nil, pot)
   }
 
   def flop: Table = Flop.deal(this)
@@ -20,8 +21,8 @@ case class Table(players: List[Player], deck: Deck, board: List[Card], pot: Int)
   }
 
   def reveal(n: Int): Table = {
-    val dealt = deck.deal(n)
-    copy(board = board ++ dealt._1, deck = dealt._2)
+    val (dealt, rest) = deck.deal(n)
+    copy(board = board ++ dealt, deck = rest)
   }
 
   override def toString: String = {
