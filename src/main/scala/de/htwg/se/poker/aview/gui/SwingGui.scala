@@ -78,7 +78,7 @@ class SwingGui(controller: Controller) extends MainFrame with Observer {
 
   def cardLabels(cards: List[Card]): List[Label] = {
     val labels = cards.map(card => cardLabel(card))
-    if (labels.isEmpty) List(new Label("-")) else labels
+    if (labels.isEmpty) labels.appended(new Label("-")) else labels
   }
 
   def cardLabel(card: Card): Label = new Label(card.short) {
