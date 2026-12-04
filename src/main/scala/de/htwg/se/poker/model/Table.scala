@@ -5,7 +5,7 @@ case class Table(players: List[Player], deck: Deck, board: List[Card], pot: Int)
 
   def newRound(strategy: ShuffleStrategy): Table = {
     val (handCards, rest) = Deck().shuffle(strategy).deal(players.size * 2)
-    val dealt = players.zip(handCards.grouped(2)).map { case (player, hand) => player.copy(hand = hand) }
+    val dealt = players.zip(handCards.grouped(2).toList).map { case (player, hand) => player.copy(hand = hand) }
     Table(dealt, rest, Nil, pot)
   }
 
