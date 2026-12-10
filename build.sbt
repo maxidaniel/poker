@@ -6,6 +6,7 @@ lazy val root = (project in file("."))
     version := "0.1.0-SNAPSHOT",
     scalaVersion := scala3Version,
     libraryDependencies += "org.scalatest" %% "scalatest" % "3.2.15" % Test,
+    libraryDependencies += "org.scalamock" %% "scalamock" % "6.0.0" % Test,
     libraryDependencies += "org.scala-lang.modules" %% "scala-swing" % "3.0.0",
     Test / classLoaderLayeringStrategy := ClassLoaderLayeringStrategy.Flat,
     Test / parallelExecution := false,
