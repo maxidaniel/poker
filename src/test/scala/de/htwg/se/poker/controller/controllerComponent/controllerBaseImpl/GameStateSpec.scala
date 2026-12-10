@@ -1,8 +1,8 @@
-package de.htwg.se.poker.controller
+package de.htwg.se.poker.controller.controllerComponent.controllerBaseImpl
 
 import org.scalatest.wordspec.AnyWordSpec
 import org.scalatest.matchers.should.Matchers
-import de.htwg.se.poker.model.Table
+import de.htwg.se.poker.model.tableComponent.tableBaseImpl.Table
 
 class GameStateSpec extends AnyWordSpec with Matchers {
   val preFlop: Table = Table(List("Alex", "Max")).newRound

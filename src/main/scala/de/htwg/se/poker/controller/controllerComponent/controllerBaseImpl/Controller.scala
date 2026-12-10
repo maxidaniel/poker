@@ -1,9 +1,10 @@
-package de.htwg.se.poker.controller
+package de.htwg.se.poker.controller.controllerComponent.controllerBaseImpl
 
-import de.htwg.se.poker.model.Table
+import de.htwg.se.poker.controller.controllerComponent.ControllerInterface
+import de.htwg.se.poker.model.tableComponent.TableInterface
 import de.htwg.se.poker.util.{Observable, UndoManager}
 
-class Controller(var table: Table) extends Observable {
+class Controller(var table: TableInterface) extends Observable with ControllerInterface {
   var state: GameState = WaitingState
   private val undoManager = new UndoManager
 
@@ -27,8 +28,9 @@ class Controller(var table: Table) extends Observable {
     notifyObservers()
   }
 
-  private def doStep(step: (Table, GameState) => (Table, GameState)): Unit = {
-    if (step(table, state) != (table, state)) undoManager.doStep(new StepCommand(this, step))
+  private def doStep(step: (TableInterface, GameState) => (TableInterface, GameState)): Unit = {
+    val after = step(table, state)
+    if (after != (table, state)) undoManager.doStep(new StepCommand(this, after))
     notifyObservers()
   }
 

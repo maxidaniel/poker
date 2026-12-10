@@ -2,13 +2,13 @@ package de.htwg.se.poker.aview.gui
 
 import scala.swing._
 import scala.util.{Success, Try}
-import de.htwg.se.poker.controller.Controller
+import de.htwg.se.poker.controller.controllerComponent.ControllerInterface
 import de.htwg.se.poker.model.{Card, Player}
 import de.htwg.se.poker.util.Observer
 
 // Die GUI ist - genau wie die Tui - ein Observer des Controllers.
 // Sie aendert den Tisch nie selbst, sondern ruft nur den Controller auf.
-class SwingGui(controller: Controller) extends MainFrame with Observer {
+class SwingGui(controller: ControllerInterface) extends MainFrame with Observer {
   controller.add(this)
   title = "Poker - Texas Hold'em"
 
@@ -65,7 +65,8 @@ class SwingGui(controller: Controller) extends MainFrame with Observer {
     boardPanel.contents.clear()
     boardPanel.contents ++= cardLabels(table.board)
     playersPanel.contents.clear()
-    playersPanel.contents ++= table.players.map(player => playerPanel(player))
+    val players = table.players
+    playersPanel.contents ++= players.map(player => playerPanel(player))
     boardPanel.revalidate()
     playersPanel.revalidate()
     repaint()

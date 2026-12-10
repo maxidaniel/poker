@@ -1,6 +1,9 @@
-package de.htwg.se.poker.model
+package de.htwg.se.poker.model.tableComponent.tableBaseImpl
 
-case class Table(players: List[Player], deck: Deck, board: List[Card], pot: Int) {
+import de.htwg.se.poker.model.{Card, Deck, Player, RandomShuffle, ShuffleStrategy}
+import de.htwg.se.poker.model.tableComponent.TableInterface
+
+case class Table(players: List[Player], deck: Deck, board: List[Card], pot: Int) extends TableInterface {
   def newRound: Table = newRound(RandomShuffle)
 
   def newRound(strategy: ShuffleStrategy): Table = {
@@ -20,7 +23,7 @@ case class Table(players: List[Player], deck: Deck, board: List[Card], pot: Int)
     copy(players = players.map(p => p.bet(amount)), pot = pot + payments.sum)
   }
 
-  def reveal(n: Int): Table = {
+  private[tableBaseImpl] def reveal(n: Int): Table = {
     val (dealt, rest) = deck.deal(n)
     copy(board = board ++ dealt, deck = rest)
   }

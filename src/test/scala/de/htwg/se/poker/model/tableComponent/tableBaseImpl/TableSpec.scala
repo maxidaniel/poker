@@ -1,4 +1,6 @@
-package de.htwg.se.poker.model
+package de.htwg.se.poker.model.tableComponent.tableBaseImpl
+
+import de.htwg.se.poker.model._
 
 import org.scalatest.wordspec.AnyWordSpec
 import org.scalatest.matchers.should.Matchers

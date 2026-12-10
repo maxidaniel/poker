@@ -5,8 +5,9 @@ import scala.swing.{Label, Swing}
 import org.scalatest.wordspec.AnyWordSpec
 import org.scalatest.matchers.should.Matchers
 import de.htwg.se.poker.aview.Tui
-import de.htwg.se.poker.controller.Controller
-import de.htwg.se.poker.model.{Card, Table}
+import de.htwg.se.poker.controller.controllerComponent.controllerBaseImpl.Controller
+import de.htwg.se.poker.model.Card
+import de.htwg.se.poker.model.tableComponent.tableBaseImpl.Table
 
 class SwingGuiSpec extends AnyWordSpec with Matchers {
   // wartet, bis die GUI im Swing-Thread fertig neu gezeichnet hat

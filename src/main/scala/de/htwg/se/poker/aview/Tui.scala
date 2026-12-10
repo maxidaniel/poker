@@ -1,10 +1,10 @@
 package de.htwg.se.poker.aview
 
-import de.htwg.se.poker.controller.Controller
+import de.htwg.se.poker.controller.controllerComponent.ControllerInterface
 import de.htwg.se.poker.util.Observer
 import scala.util.{Success, Try}
 
-class Tui(controller: Controller) extends Observer {
+class Tui(controller: ControllerInterface) extends Observer {
   controller.add(this)
 
   val prompt: String = "Befehl (n = neue Runde, f = Flop, t = Turn, r = River, b <Betrag> = Setzen, u = Undo, y = Redo, q = Ende): "

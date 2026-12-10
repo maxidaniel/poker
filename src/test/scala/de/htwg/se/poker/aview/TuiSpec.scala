@@ -3,8 +3,8 @@ package de.htwg.se.poker.aview
 import java.io.ByteArrayOutputStream
 import org.scalatest.wordspec.AnyWordSpec
 import org.scalatest.matchers.should.Matchers
-import de.htwg.se.poker.controller.Controller
-import de.htwg.se.poker.model.Table
+import de.htwg.se.poker.controller.controllerComponent.controllerBaseImpl.Controller
+import de.htwg.se.poker.model.tableComponent.tableBaseImpl.Table
 
 class TuiSpec extends AnyWordSpec with Matchers {
   def silently(action: => Unit): String = {
