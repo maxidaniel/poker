@@ -5,8 +5,8 @@ import scala.swing.{Label, Swing}
 import org.scalatest.wordspec.AnyWordSpec
 import org.scalatest.matchers.should.Matchers
 import de.htwg.se.poker.aview.Tui
+import de.htwg.se.poker.controller.controllerComponent.CardView
 import de.htwg.se.poker.controller.controllerComponent.controllerBaseImpl.Controller
-import de.htwg.se.poker.model.Card
 import de.htwg.se.poker.model.tableComponent.tableBaseImpl.Table
 
 class SwingGuiSpec extends AnyWordSpec with Matchers {
@@ -103,18 +103,18 @@ class SwingGuiSpec extends AnyWordSpec with Matchers {
     "showing cards" should {
       val gui = new SwingGui(new Controller(Table(List("Alex", "Max"))))
       "draw Herz and Karo in red" in {
-        gui.cardLabel(Card("Herz", 14)).foreground shouldBe java.awt.Color.RED
-        gui.cardLabel(Card("Karo", 14)).foreground shouldBe java.awt.Color.RED
+        gui.cardLabel(CardView("A♥", true)).foreground shouldBe java.awt.Color.RED
+        gui.cardLabel(CardView("A♦", true)).foreground shouldBe java.awt.Color.RED
       }
       "draw Pik and Kreuz in black" in {
-        gui.cardLabel(Card("Pik", 14)).foreground shouldBe java.awt.Color.BLACK
-        gui.cardLabel(Card("Kreuz", 14)).foreground shouldBe java.awt.Color.BLACK
+        gui.cardLabel(CardView("A♠", false)).foreground shouldBe java.awt.Color.BLACK
+        gui.cardLabel(CardView("A♣", false)).foreground shouldBe java.awt.Color.BLACK
       }
       "make one label for every card" in {
-        gui.cardLabels(List(Card("Pik", 14), Card("Herz", 10))).map(_.text) shouldBe List("A♠", "10♥")
+        gui.cardLabels(List(CardView("A♠", false), CardView("10♥", true))).map(_.text) shouldBe List("A♠", "10♥")
       }
-      "use the short name of the card" in {
-        gui.cardLabel(Card("Pik", 14)).text shouldBe "A♠"
+      "show the text of the card" in {
+        gui.cardLabel(CardView("A♠", false)).text shouldBe "A♠"
         gui.dispose()
       }
     }

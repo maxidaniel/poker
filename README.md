@@ -16,7 +16,10 @@ Das Spiel folgt MVC und ist in zwei Komponenten geteilt. Jede Komponente hat ein
 
 - Tui und GUI kennen nur das `ControllerInterface`, der Controller kennt nur das `TableInterface`.
 - Die Komponenten werden mit ScalaMock isoliert getestet (`TuiMockSpec`, `ControllerMockSpec`).
-- Nur `Poker.scala` baut die Implementierungen zusammen.
+- Die GUI bekommt ihre Daten als `CardView` und `PlayerView` vom Controller und kennt das Model nicht.
+- Jedes Interface hat im Companion Object eine Factory (`ControllerInterface(...)`, `TableInterface(...)`).
+- Dependency Injection mit Google Guice: `PokerModule` legt fest, welches Interface welche Instanz bekommt. `Poker.scala` holt sich alles vom Injector.
+- `ArchitectureSpec` prüft diese Regeln mit ArchUnit: MVC-Schichten, keine Zyklen, kein Zugriff auf `...BaseImpl` von außen.
 
 ## Starten und testen
 

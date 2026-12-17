@@ -1,14 +1,14 @@
 package de.htwg.se.poker.aview.gui
 
+import com.google.inject.Inject
 import scala.swing._
 import scala.util.{Success, Try}
-import de.htwg.se.poker.controller.controllerComponent.ControllerInterface
-import de.htwg.se.poker.model.{Card, Player}
+import de.htwg.se.poker.controller.controllerComponent.{CardView, ControllerInterface, PlayerView}
 import de.htwg.se.poker.util.Observer
 
 // Die GUI ist - genau wie die Tui - ein Observer des Controllers.
 // Sie aendert den Tisch nie selbst, sondern ruft nur den Controller auf.
-class SwingGui(controller: ControllerInterface) extends MainFrame with Observer {
+class SwingGui @Inject() (controller: ControllerInterface) extends MainFrame with Observer {
   controller.add(this)
   title = "Poker - Texas Hold'em"
 
@@ -60,29 +60,28 @@ class SwingGui(controller: ControllerInterface) extends MainFrame with Observer 
   override def update(): Unit = redraw()
 
   def redraw(): Unit = {
-    val table = controller.table
-    potLabel.text = s"Pot: ${table.pot}"
+    potLabel.text = s"Pot: ${controller.pot}"
     boardPanel.contents.clear()
-    boardPanel.contents ++= cardLabels(table.board)
+    boardPanel.contents ++= cardLabels(controller.board)
     playersPanel.contents.clear()
-    val players = table.players
+    val players = controller.players
     playersPanel.contents ++= players.map(player => playerPanel(player))
     boardPanel.revalidate()
     playersPanel.revalidate()
     repaint()
   }
 
-  def playerPanel(player: Player): FlowPanel = new FlowPanel {
+  def playerPanel(player: PlayerView): FlowPanel = new FlowPanel {
     contents += new Label(s"${player.name} (${player.chips} Chips):")
     contents ++= cardLabels(player.hand)
   }
 
-  def cardLabels(cards: List[Card]): List[Label] = {
+  def cardLabels(cards: List[CardView]): List[Label] = {
     val labels = cards.map(card => cardLabel(card))
     if (labels.isEmpty) labels.appended(new Label("-")) else labels
   }
 
-  def cardLabel(card: Card): Label = new Label(card.short) {
+  def cardLabel(card: CardView): Label = new Label(card.text) {
     font = new java.awt.Font("SansSerif", java.awt.Font.BOLD, 28)
     foreground = if (card.isRed) java.awt.Color.RED else java.awt.Color.BLACK
   }

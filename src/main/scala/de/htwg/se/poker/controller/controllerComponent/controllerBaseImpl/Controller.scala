@@ -1,6 +1,7 @@
 package de.htwg.se.poker.controller.controllerComponent.controllerBaseImpl
 
-import de.htwg.se.poker.controller.controllerComponent.ControllerInterface
+import de.htwg.se.poker.controller.controllerComponent.{CardView, ControllerInterface, PlayerView}
+import de.htwg.se.poker.model.{Card, Player}
 import de.htwg.se.poker.model.tableComponent.TableInterface
 import de.htwg.se.poker.util.{Observable, UndoManager}
 
@@ -35,4 +36,20 @@ class Controller(var table: TableInterface) extends Observable with ControllerIn
   }
 
   def tableToString: String = table.toString
+
+  // Daten fuer die View: Der Controller uebersetzt das Model
+  def pot: Int = table.pot
+
+  def board: List[CardView] = cardViews(table.board)
+
+  def players: List[PlayerView] = {
+    val current = table.players
+    current.map(player => playerView(player))
+  }
+
+  private def playerView(player: Player): PlayerView =
+    PlayerView(player.name, player.chips, cardViews(player.hand))
+
+  private def cardViews(cards: List[Card]): List[CardView] =
+    cards.map(card => CardView(card.short, card.isRed))
 }

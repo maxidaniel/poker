@@ -1,17 +1,17 @@
 package de.htwg.se.poker
 
+import com.google.inject.Guice
 import scala.io.StdIn.readLine
 import de.htwg.se.poker.aview.Tui
 import de.htwg.se.poker.aview.gui.SwingGui
 import de.htwg.se.poker.controller.controllerComponent.ControllerInterface
-import de.htwg.se.poker.controller.controllerComponent.controllerBaseImpl.Controller
-import de.htwg.se.poker.model.tableComponent.tableBaseImpl.Table
 
 object Poker {
   def main(args: Array[String]): Unit = {
-    val controller: ControllerInterface = new Controller(Table("Alex Max".split(" ").toList))
-    val tui = new Tui(controller)
-    val gui = new SwingGui(controller)
+    val injector = Guice.createInjector(new PokerModule)
+    val controller = injector.getInstance(classOf[ControllerInterface])
+    val tui = injector.getInstance(classOf[Tui])
+    val gui = injector.getInstance(classOf[SwingGui])
     controller.notifyObservers()
     run(tui)
     gui.dispose()
